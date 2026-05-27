@@ -26,7 +26,7 @@
 //   int isSateboarding = 0;
 //   @override
 //   Widget build(BuildContext context) {
-    
+
 //     List<Widget> Bordingviews = [
 //       Onboardingstatescreen(),
 //       Fristonboardingscreen(),
@@ -97,7 +97,7 @@
 // //     }
 // //   },
 // // ),
-    
+
 //       CustomFilledButton(
 //   text: currentPage == 0
 //       ? "Let’s start"
@@ -118,7 +118,7 @@
 //     }
 //   },
 // ),
-      
+
 //       Gap(20)
 //         ],
 //       ),

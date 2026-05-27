@@ -40,7 +40,7 @@ class _HomeViewState extends State<HomeView> {
           BottomNavigationBarItem(
             icon: Assets.icons.searsh.svg(),
             activeIcon: Assets.icons.searsh.svg(color: AppColor.btncolor),
-            label: "favorite",
+            label: "searsh",
           ),
           BottomNavigationBarItem(
             icon: Assets.icons.explore.svg(),

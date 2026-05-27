@@ -66,11 +66,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       scrollDirection: Axis.horizontal,
                       itemCount: avatar.length,
                       itemBuilder: (context, index) {
-                        return Image.asset(
-                          avatar[index],
-                        
-                          fit: BoxFit.contain,
-                        );
+                        return Image.asset(avatar[index], fit: BoxFit.contain);
                       },
                       separatorBuilder: (BuildContext context, int index) {
                         return Gap(20);
@@ -136,6 +132,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     text: 'Creat Account',
                     isloading: isloading,
                     onPressed: () {},
+                    color:theme.hoverColor 
                   ),
 
                   Gap(25),
@@ -167,9 +164,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       Gap(10),
 
                       Gap(33),
-                      Custom_OutlinedButton(
+
+                      CustomOutlinedButton(
+                        side: BorderSide.none,
+                        color: theme.primaryColor.withValues(alpha: .8),
                         onPressed: () {},
                         child: Row(
+                          mainAxisSize: MainAxisSize.min,
                           children: [
                             SvgPicture.asset(Assets.icons.usa.path, width: 50),
                             Gap(10),
@@ -180,6 +181,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           ],
                         ),
                       ),
+
                       Gap(20),
                     ],
                   ),

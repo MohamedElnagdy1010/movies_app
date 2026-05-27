@@ -2,30 +2,44 @@
 
 import 'package:flutter/material.dart';
 
-class Custom_OutlinedButton extends StatelessWidget {
-  const Custom_OutlinedButton({super.key, this.onPressed, required this.child});
-  final void Function()? onPressed;
+class CustomOutlinedButton extends StatelessWidget {
+  const CustomOutlinedButton({
+    super.key,
+    this.onPressed,
+    required this.child,
+    this.color,
+    this.side, this.colorside,
+  });
+
+  final VoidCallback? onPressed;
   final Widget child;
+  final Color? color;
+final Color? colorside;  
+  final BorderSide? side;
+
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        SizedBox(
-          height: 48,
-          child: OutlinedButton(
-            style: OutlinedButton.styleFrom(
-              backgroundColor: Theme.of(context).cardColor,
-              side: BorderSide(width: 5, color: Theme.of(context).hoverColor),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(50),
+    return SizedBox(
+      height: 48,
+      child: OutlinedButton(
+        style: OutlinedButton.styleFrom(
+          backgroundColor: color,
+          side:
+              side ??
+              BorderSide(
+                width: 1.5,
+                color: colorside ?? Colors.black,
               ),
-            ),
-            onPressed: onPressed,
-            child: child,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(50),
+          ),
+          padding: const EdgeInsets.symmetric(
+            horizontal: 16,
           ),
         ),
-      ],
+        onPressed: onPressed,
+        child: child,
+      ),
     );
   }
 }
