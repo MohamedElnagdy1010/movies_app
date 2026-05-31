@@ -103,6 +103,30 @@ class $AssetsImagesGen {
   /// File path: assets/images/gamer3.png
   AssetGenImage get gamer3 => const AssetGenImage('assets/images/gamer3.png');
 
+  /// File path: assets/images/onboarding1.png
+  AssetGenImage get onboarding1 =>
+      const AssetGenImage('assets/images/onboarding1.png');
+
+  /// File path: assets/images/onboarding2.png
+  AssetGenImage get onboarding2 =>
+      const AssetGenImage('assets/images/onboarding2.png');
+
+  /// File path: assets/images/onboarding3.png
+  AssetGenImage get onboarding3 =>
+      const AssetGenImage('assets/images/onboarding3.png');
+
+  /// File path: assets/images/onboarding4.png
+  AssetGenImage get onboarding4 =>
+      const AssetGenImage('assets/images/onboarding4.png');
+
+  /// File path: assets/images/onboarding5.png
+  AssetGenImage get onboarding5 =>
+      const AssetGenImage('assets/images/onboarding5.png');
+
+  /// File path: assets/images/onboarding6.png
+  AssetGenImage get onboarding6 =>
+      const AssetGenImage('assets/images/onboarding6.png');
+
   /// File path: assets/images/playVedio.png
   AssetGenImage get playVedio =>
       const AssetGenImage('assets/images/playVedio.png');
@@ -121,6 +145,12 @@ class $AssetsImagesGen {
     gamer1,
     gamer2,
     gamer3,
+    onboarding1,
+    onboarding2,
+    onboarding3,
+    onboarding4,
+    onboarding5,
+    onboarding6,
     playVedio,
     routelogo,
     splash,

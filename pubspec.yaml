@@ -46,6 +46,9 @@ dependencies:
   cloud_firestore: ^6.4.1
   fluttertoast: ^9.0.0
   cached_network_image: ^3.4.1
+  flutter_bloc: ^9.1.1
+  lottie: ^3.3.3
+  lottie_native: ^0.2.0
 
 dev_dependencies:
   flutter_test:

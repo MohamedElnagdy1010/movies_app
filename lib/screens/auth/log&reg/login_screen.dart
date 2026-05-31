@@ -50,7 +50,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         return "empty email";
                       } else if (ValidationUtils.validateEmail(value!) ==
                           false) {
-                        return "invalid password ";
+                        return "invalid email ";
                       }
                       return null;
                     },
@@ -103,7 +103,14 @@ class _LoginScreenState extends State<LoginScreen> {
                           isloading = false;
                         });
 
-                        Gap(25);
+                    
+                    
+                      }
+                  
+                  
+                    },
+                  ),
+                      Gap(25),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.center,
 
@@ -196,10 +203,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                             ),
                           ],
-                        );
-                      }
-                    },
-                  ),
+                        )
+                    
                 ],
               ),
             ),

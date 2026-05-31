@@ -39,7 +39,7 @@ class MyApp extends StatelessWidget {
         },
         AppRoutes.HomeView: (_) => HomeView(),
       },
-      initialRoute: AppRoutes.LoginScreen,
+      initialRoute: AppRoutes.SplashScreen,
     );
   }
 }
