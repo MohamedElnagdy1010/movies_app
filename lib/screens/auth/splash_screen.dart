@@ -1,7 +1,6 @@
-// ignore_for_file: unused_import
-
 import 'package:flutter/material.dart';
 import 'package:movies_app/common/gen/assets.gen.dart';
+import 'package:movies_app/common/routes.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -12,14 +11,23 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   bool animate = false;
+
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
-    Future.delayed(Duration(seconds: 2)).then((value) {
-      setState(() {
-        animate = true;
-      });
+
+    Future.delayed(const Duration(seconds: 1), () {
+      if (mounted) {
+        setState(() {
+          animate = true;
+        });
+      }
+    });
+
+    Future.delayed(const Duration(seconds: 9), () {
+      if (mounted) {
+        Navigator.pushReplacementNamed(context, AppRoutes.LoginScreen);
+      }
     });
   }
 
@@ -30,31 +38,28 @@ class _SplashScreenState extends State<SplashScreen> {
         child: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
-
             children: [
-              Spacer(),
+              const Spacer(),
               AnimatedContainer(
-                width: animate ? 300 : 0,
-                duration: Duration(seconds: 5),
-                curve: Curves.decelerate,
+                width: animate ? 280 : 0,
+                duration: const Duration(seconds: 4),
+                curve: Curves.easeOutCubic,
                 child: Assets.images.splash.image(),
               ),
-              Spacer(),
+              const SizedBox(height: 40),
               AnimatedContainer(
-                width: animate ? 300 : 0,
-
-                duration: Duration(seconds: 7),
-                curve: Curves.easeInSine,
-                onEnd: () {},
+                width: animate ? 220 : 0,
+                duration: const Duration(seconds: 5),
+                curve: Curves.easeOutCubic,
                 child: Assets.images.routelogo.image(),
               ),
-
+              const Spacer(),
               Text(
                 "Supervised by Mohamed Elnagdy",
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.labelSmall,
-              ), //TODO
-              //  Gap(20),
+              ),
+              const SizedBox(height: 30),
             ],
           ),
         ),
