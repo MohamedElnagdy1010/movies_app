@@ -1,4 +1,3 @@
-
 // // ignore_for_file: file_names
 
 // import 'package:evently_app/common/gen/assets.gen.dart';

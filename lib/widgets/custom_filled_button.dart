@@ -6,12 +6,13 @@ class CustomFilledButton extends StatelessWidget {
     this.onPressed,
     required this.text,
     this.isloading = false,
-    this.child,
+    this.child,  this.color,
   });
   final Widget? child;
   final void Function()? onPressed;
   final String text;
   final bool isloading;
+  final Color? color;
   @override
   Widget build(BuildContext context) {
     ThemeData theme = Theme.of(context);
@@ -26,7 +27,7 @@ class CustomFilledButton extends StatelessWidget {
                   height: 48,
                   child: FilledButton(
                     style: FilledButton.styleFrom(
-                      backgroundColor: theme.hoverColor,
+                      backgroundColor: color,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16),
                       ),
@@ -57,19 +58,6 @@ class CustomFilledButton extends StatelessWidget {
   }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 //  ListTile(
 //                       leading: child,
 //                       title: Text(
@@ -81,4 +69,3 @@ class CustomFilledButton extends StatelessWidget {
 //                             ),
 //                       ),
 //                     ),
-                

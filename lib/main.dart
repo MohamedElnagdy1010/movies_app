@@ -1,12 +1,17 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:movies_app/common/routes.dart';
 import 'package:movies_app/common/theme/app_themes.dart';
+import 'package:movies_app/firebase_options.dart';
 import 'package:movies_app/screens/auth/log&reg/login_screen.dart';
 import 'package:movies_app/screens/auth/log&reg/register_screen.dart';
 import 'package:movies_app/screens/auth/splash_screen.dart';
+import 'package:movies_app/screens/views/details_screen/details_screen.dart';
 import 'package:movies_app/screens/views/home_view.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const MyApp());
 }
 
@@ -27,9 +32,14 @@ class MyApp extends StatelessWidget {
         AppRoutes.SplashScreen: (_) => SplashScreen(),
         AppRoutes.LoginScreen: (_) => LoginScreen(),
         AppRoutes.RegisterScreen: (_) => RegisterScreen(),
+        AppRoutes.DetailsScreen: (context) {
+          final movieId = ModalRoute.of(context)!.settings.arguments as int;
+
+          return DetailsScreen(movieId: movieId);
+        },
         AppRoutes.HomeView: (_) => HomeView(),
       },
-      initialRoute: AppRoutes.HomeView,
+      initialRoute: AppRoutes.SplashScreen,
     );
   }
 }

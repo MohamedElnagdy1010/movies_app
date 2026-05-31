@@ -3,6 +3,7 @@
 class AppRoutes {
   static const String SplashScreen = "/SplashScreen";
   static const String LoginScreen = "/LoginScreen";
-    static const String RegisterScreen = "/RegisterScreen";
-    static const String HomeView = "/HomeView";
+  static const String RegisterScreen = "/RegisterScreen";
+  static const String HomeView = "/HomeView";
+  static const String DetailsScreen = "/DetailsScreen";
 }

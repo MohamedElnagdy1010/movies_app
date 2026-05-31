@@ -2,7 +2,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
-
 class CustomTextField extends StatefulWidget {
   const CustomTextField({
     super.key,
@@ -11,7 +10,7 @@ class CustomTextField extends StatefulWidget {
     this.prefixIconPath,
     this.isPassword = false,
     this.maxLines = 1,
-  
+
     this.controller,
     this.validator,
   });
@@ -40,7 +39,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
         if (widget.titleText != null)
           Text(widget.titleText ?? '', style: theme.textTheme.titleMedium),
         TextFormField(
-          style: theme.textTheme.labelMedium,
+          style: theme.textTheme.labelMedium!.copyWith(color: theme.primaryColor),
           controller: widget.controller,
           obscureText: isObscured,
           enableSuggestions: !widget.isPassword,
@@ -50,8 +49,6 @@ class _CustomTextFieldState extends State<CustomTextField> {
           maxLines: widget.maxLines,
           onTapUpOutside: (event) => FocusScope.of(context).unfocus(),
           decoration: InputDecoration(
-        
-
             hintText: widget.hintText,
             filled: true,
             fillColor: theme.cardColor,

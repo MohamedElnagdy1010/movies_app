@@ -1,12 +1,12 @@
-class Resources_model {
+class MovieSuggestions {
   String? status;
   String? statusMessage;
   Data? data;
   Meta? meta;
- 
-  Resources_model({this.status, this.statusMessage, this.data, this.meta});
 
-  Resources_model.fromJson(Map<String, dynamic> json) {
+  MovieSuggestions({this.status, this.statusMessage, this.data, this.meta});
+
+  MovieSuggestions.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     statusMessage = json['status_message'];
     data = json['data'] != null ? Data.fromJson(json['data']) : null;
@@ -29,16 +29,12 @@ class Resources_model {
 
 class Data {
   int? movieCount;
-  int? limit;
-  int? pageNumber;
   List<Movies>? movies;
 
-  Data({this.movieCount, this.limit, this.pageNumber, this.movies});
+  Data({this.movieCount, this.movies});
 
   Data.fromJson(Map<String, dynamic> json) {
     movieCount = json['movie_count'];
-    limit = json['limit'];
-    pageNumber = json['page_number'];
     if (json['movies'] != null) {
       movies = <Movies>[];
       json['movies'].forEach((v) {
@@ -50,8 +46,6 @@ class Data {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['movie_count'] = movieCount;
-    data['limit'] = limit;
-    data['page_number'] = pageNumber;
     if (movies != null) {
       data['movies'] = movies!.map((v) => v.toJson()).toList();
     }
@@ -81,39 +75,38 @@ class Movies {
   String? backgroundImageOriginal;
   String? smallCoverImage;
   String? mediumCoverImage;
-  String? largeCoverImage;
   String? state;
   List<Torrents>? torrents;
   String? dateUploaded;
   int? dateUploadedUnix;
 
-  Movies(
-      {this.id,
-      this.url,
-      this.imdbCode,
-      this.title,
-      this.titleEnglish,
-      this.titleLong,
-      this.slug,
-      this.year,
-      this.rating,
-      this.runtime,
-      this.genres,
-      this.summary,
-      this.descriptionFull,
-      this.synopsis,
-      this.ytTrailerCode,
-      this.language,
-      this.mpaRating,
-      this.backgroundImage,
-      this.backgroundImageOriginal,
-      this.smallCoverImage,
-      this.mediumCoverImage,
-      this.largeCoverImage,
-      this.state,
-      this.torrents,
-      this.dateUploaded,
-      this.dateUploadedUnix});
+  Movies({
+    this.id,
+    this.url,
+    this.imdbCode,
+    this.title,
+    this.titleEnglish,
+    this.titleLong,
+    this.slug,
+    this.year,
+    this.rating,
+    this.runtime,
+    this.genres,
+    this.summary,
+    this.descriptionFull,
+    this.synopsis,
+    this.ytTrailerCode,
+    this.language,
+    this.mpaRating,
+    this.backgroundImage,
+    this.backgroundImageOriginal,
+    this.smallCoverImage,
+    this.mediumCoverImage,
+    this.state,
+    this.torrents,
+    this.dateUploaded,
+    this.dateUploadedUnix,
+  });
 
   Movies.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -124,11 +117,9 @@ class Movies {
     titleLong = json['title_long'];
     slug = json['slug'];
     year = json['year'];
-    rating = (json['rating'] as num?)?.toDouble();
+    rating = json['rating'];
     runtime = json['runtime'];
-  genres = json['genres'] != null
-    ? List<String>.from(json['genres'])
-    : [];
+    genres = json['genres'].cast<String>();
     summary = json['summary'];
     descriptionFull = json['description_full'];
     synopsis = json['synopsis'];
@@ -139,7 +130,6 @@ class Movies {
     backgroundImageOriginal = json['background_image_original'];
     smallCoverImage = json['small_cover_image'];
     mediumCoverImage = json['medium_cover_image'];
-    largeCoverImage = json['large_cover_image'];
     state = json['state'];
     if (json['torrents'] != null) {
       torrents = <Torrents>[];
@@ -174,7 +164,6 @@ class Movies {
     data['background_image_original'] = backgroundImageOriginal;
     data['small_cover_image'] = smallCoverImage;
     data['medium_cover_image'] = mediumCoverImage;
-    data['large_cover_image'] = largeCoverImage;
     data['state'] = state;
     if (torrents != null) {
       data['torrents'] = torrents!.map((v) => v.toJson()).toList();
@@ -189,7 +178,6 @@ class Torrents {
   String? url;
   String? hash;
   String? quality;
-  String? type;
   String? isRepack;
   String? videoCodec;
   String? bitDepth;
@@ -201,27 +189,26 @@ class Torrents {
   String? dateUploaded;
   int? dateUploadedUnix;
 
-  Torrents(
-      {this.url,
-      this.hash,
-      this.quality,
-      this.type,
-      this.isRepack,
-      this.videoCodec,
-      this.bitDepth,
-      this.audioChannels,
-      this.seeds,
-      this.peers,
-      this.size,
-      this.sizeBytes,
-      this.dateUploaded,
-      this.dateUploadedUnix});
+  Torrents({
+    this.url,
+    this.hash,
+    this.quality,
+    this.isRepack,
+    this.videoCodec,
+    this.bitDepth,
+    this.audioChannels,
+    this.seeds,
+    this.peers,
+    this.size,
+    this.sizeBytes,
+    this.dateUploaded,
+    this.dateUploadedUnix,
+  });
 
   Torrents.fromJson(Map<String, dynamic> json) {
     url = json['url'];
     hash = json['hash'];
     quality = json['quality'];
-    type = json['type'];
     isRepack = json['is_repack'];
     videoCodec = json['video_codec'];
     bitDepth = json['bit_depth'];
@@ -239,7 +226,6 @@ class Torrents {
     data['url'] = url;
     data['hash'] = hash;
     data['quality'] = quality;
-    data['type'] = type;
     data['is_repack'] = isRepack;
     data['video_codec'] = videoCodec;
     data['bit_depth'] = bitDepth;

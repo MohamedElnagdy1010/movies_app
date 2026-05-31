@@ -1,10 +1,12 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:movies_app/common/gen/assets.gen.dart';
 import 'package:movies_app/network/network_services.dart';
+import 'package:movies_app/screens/views/details_screen/details_screen.dart';
 import 'package:movies_app/screens/widgets/cardItem.dart';
 
-import 'package:movies_app/widgets/resources/resources_model.dart';
+import 'package:movies_app/models/List_movies.dart';
 
 class HomeTap extends StatefulWidget {
   const HomeTap({super.key});
@@ -15,19 +17,26 @@ class HomeTap extends StatefulWidget {
 
 class _HomeTapState extends State<HomeTap> {
   int currentIndex = 0;
-late Future<Resources_model?> moviesFuture;
+  late Future<ListMovies?> moviesFuture;
   PageController pageController = PageController(viewportFraction: .70);
 
-@override
-void initState() {
-  super.initState();
+  @override
+  void dispose() {
+    pageController.dispose();
+    super.dispose();
+  }
 
-  moviesFuture = NetworkServices.getListMovies("3D");
-}
+  @override
+  void initState() {
+    super.initState();
+
+    moviesFuture = NetworkServices.getListMovies("3D");
+  }
+
   @override
   Widget build(BuildContext context) {
     ThemeData theme = Theme.of(context);
-    return FutureBuilder<Resources_model?>(
+    return FutureBuilder<ListMovies?>(
       future: moviesFuture,
       builder: (context, asyncSnapshot) {
         if (asyncSnapshot.connectionState == ConnectionState.waiting) {
@@ -35,7 +44,7 @@ void initState() {
         } else if (asyncSnapshot.hasError) {
           return Center(child: Text(asyncSnapshot.error.toString()));
         }
-        Resources_model? resourcesModel = asyncSnapshot.data;
+        ListMovies? resourcesModel = asyncSnapshot.data;
         if (resourcesModel == null ||
             resourcesModel.data == null ||
             resourcesModel.data!.movies!.isEmpty) {
@@ -45,10 +54,10 @@ void initState() {
         return Stack(
           children: [
             Positioned.fill(
-              child: Image.network(
-                movies[currentIndex].largeCoverImage ?? "",
-                width:double.infinity,
-                fit: BoxFit.cover,
+              child: CachedNetworkImage(
+                imageUrl: movies[currentIndex].largeCoverImage ?? "",
+                placeholder: (context, url) => CircularProgressIndicator(),
+                errorWidget: (context, url, error) => Icon(Icons.broken_image),
               ),
             ),
 
@@ -60,25 +69,31 @@ void initState() {
               children: [
                 Image.asset(Assets.images.availableNow.path),
 
-              
                 SizedBox(
                   height: 350,
                   child: PageView.builder(
                     scrollDirection: Axis.horizontal,
-                     controller: pageController,
+                    controller: pageController,
 
                     itemCount: movies.length,
 
                     onPageChanged: (index) {
-
                       setState(() {
-
                         currentIndex = index;
-
                       });
                     },
                     itemBuilder: (context, index) {
-                      return MovieCard(movie: movies[index]);
+                      return GestureDetector(
+                        onTap: () {
+                          Navigator.pushNamed(
+                            context,
+                            DetailsScreen.routeName,
+                            arguments: movies[index].id,
+                          );
+                        },
+
+                        child: MovieCard(movie: movies[index]),
+                      );
                     },
                   ),
                 ),
@@ -87,34 +102,40 @@ void initState() {
 
                 ListTile(
                   contentPadding: EdgeInsets.symmetric(vertical: 0),
-                  title: Text("Action",style: theme.textTheme.titleSmall,),
+                  title: Text("Action", style: theme.textTheme.titleSmall),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text("See More ",style: theme.textTheme.titleSmall!.copyWith(color: theme.hoverColor),),
+                      Text(
+                        "See More ",
+                        style: theme.textTheme.titleSmall!.copyWith(
+                          color: theme.hoverColor,
+                        ),
+                      ),
                       IconButton(
                         onPressed: () {},
-                        icon: Icon(Icons.arrow_forward_rounded, color: theme.hoverColor,),
+                        icon: Icon(
+                          Icons.arrow_forward_rounded,
+                          color: theme.hoverColor,
+                        ),
                       ),
                     ],
                   ),
                 ),
                 Gap(10),
 
-        
                 SizedBox(
                   height: 220,
                   child: ListView.separated(
-                    
                     scrollDirection: Axis.horizontal,
                     itemBuilder: (context, index) {
                       return ClipRRect(
                         borderRadius: BorderRadius.circular(20),
-                        child: Image.network(
-                          movies[index].largeCoverImage ?? "",
-                          width: 160,
-                          fit: BoxFit.cover,
-                        ),
+                        child:CachedNetworkImage(
+                imageUrl:movies[index].largeCoverImage ?? "",
+                placeholder: (context, url) => CircularProgressIndicator(),
+                errorWidget: (context, url, error) => Icon(Icons.broken_image),
+              ),
                       );
                     },
                     separatorBuilder: (context, index) {
@@ -123,6 +144,7 @@ void initState() {
                     itemCount: movies.length,
                   ),
                 ),
+                Gap(40),
               ],
             ),
           ],

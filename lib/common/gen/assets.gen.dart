@@ -32,6 +32,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/explore.svg
   SvgGenImage get explore => const SvgGenImage('assets/icons/explore.svg');
 
+  /// File path: assets/icons/heart.svg
+  SvgGenImage get heart => const SvgGenImage('assets/icons/heart.svg');
+
   /// File path: assets/icons/home.svg
   SvgGenImage get home => const SvgGenImage('assets/icons/home.svg');
 
@@ -43,6 +46,12 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/searsh.svg
   SvgGenImage get searsh => const SvgGenImage('assets/icons/searsh.svg');
+
+  /// File path: assets/icons/star.svg
+  SvgGenImage get star => const SvgGenImage('assets/icons/star.svg');
+
+  /// File path: assets/icons/time.svg
+  SvgGenImage get time => const SvgGenImage('assets/icons/time.svg');
 
   /// File path: assets/icons/usa.svg
   SvgGenImage get usa => const SvgGenImage('assets/icons/usa.svg');
@@ -61,10 +70,13 @@ class $AssetsIconsGen {
     egypt,
     email,
     explore,
+    heart,
     home,
     lock,
     phone,
     searsh,
+    star,
+    time,
     usa,
     user,
     aIconGoogle,
@@ -91,6 +103,34 @@ class $AssetsImagesGen {
   /// File path: assets/images/gamer3.png
   AssetGenImage get gamer3 => const AssetGenImage('assets/images/gamer3.png');
 
+  /// File path: assets/images/onboarding1.png
+  AssetGenImage get onboarding1 =>
+      const AssetGenImage('assets/images/onboarding1.png');
+
+  /// File path: assets/images/onboarding2.png
+  AssetGenImage get onboarding2 =>
+      const AssetGenImage('assets/images/onboarding2.png');
+
+  /// File path: assets/images/onboarding3.png
+  AssetGenImage get onboarding3 =>
+      const AssetGenImage('assets/images/onboarding3.png');
+
+  /// File path: assets/images/onboarding4.png
+  AssetGenImage get onboarding4 =>
+      const AssetGenImage('assets/images/onboarding4.png');
+
+  /// File path: assets/images/onboarding5.png
+  AssetGenImage get onboarding5 =>
+      const AssetGenImage('assets/images/onboarding5.png');
+
+  /// File path: assets/images/onboarding6.png
+  AssetGenImage get onboarding6 =>
+      const AssetGenImage('assets/images/onboarding6.png');
+
+  /// File path: assets/images/playVedio.png
+  AssetGenImage get playVedio =>
+      const AssetGenImage('assets/images/playVedio.png');
+
   /// File path: assets/images/routelogo.png
   AssetGenImage get routelogo =>
       const AssetGenImage('assets/images/routelogo.png');
@@ -105,6 +145,13 @@ class $AssetsImagesGen {
     gamer1,
     gamer2,
     gamer3,
+    onboarding1,
+    onboarding2,
+    onboarding3,
+    onboarding4,
+    onboarding5,
+    onboarding6,
+    playVedio,
     routelogo,
     splash,
   ];
