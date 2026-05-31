@@ -8,7 +8,7 @@ class DetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(),
-      body: ListView(children: [Text("data")]),
+      body: ListView(children: [Text("data 1")]),
     );
   }
 }
