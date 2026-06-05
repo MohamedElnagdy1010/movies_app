@@ -94,6 +94,10 @@ class $AssetsImagesGen {
   AssetGenImage get watchNow =>
       const AssetGenImage('assets/images/Watch Now.png');
 
+  /// File path: assets/images/forget_password.png
+  AssetGenImage get forgetPassword =>
+      const AssetGenImage('assets/images/forget_password.png');
+
   /// File path: assets/images/gamer1.png
   AssetGenImage get gamer1 => const AssetGenImage('assets/images/gamer1.png');
 
@@ -142,6 +146,7 @@ class $AssetsImagesGen {
   List<AssetGenImage> get values => [
     availableNow,
     watchNow,
+    forgetPassword,
     gamer1,
     gamer2,
     gamer3,

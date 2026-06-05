@@ -41,14 +41,16 @@ dependencies:
   flutter_svg: ^2.3.0
   flutter_screenutil: ^5.9.3
   dio: ^5.9.2
-  firebase_core: ^4.9.0
-  google_sign_in: ^7.2.0
   cloud_firestore: ^6.4.1
   fluttertoast: ^9.0.0
   cached_network_image: ^3.4.1
   flutter_bloc: ^9.1.1
   lottie: ^3.3.3
   lottie_native: ^0.2.0
+  animated_toggle_switch: ^0.8.0
+  firebase_core: ^3.0.0
+  firebase_auth: ^5.0.0
+  google_sign_in: ^7.2.0
 
 dev_dependencies:
   flutter_test:
