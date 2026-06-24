@@ -26,8 +26,8 @@ class MyApp extends StatelessWidget {
       themeMode: ThemeMode.dark,
       routes: {
         AppRoutes.SplashScreen: (_) => SplashScreen(),
-        //  AppRoutes.LoginScreen: (_) => LoginScreen(),
-        AppRoutes.Mainonbording: (_) => Mainonbording(),
+      //   AppRoutes.LoginScreen: (_) => LoginScreen(),
+       AppRoutes.Mainonbording: (_) => Mainonbording(),
         AppRoutes.DetailsScreen: (context) {
           final movieId = ModalRoute.of(context)!.settings.arguments as int;
 
@@ -37,7 +37,7 @@ class MyApp extends StatelessWidget {
         '/frist_onboarding': (_) => Fristonboardingscreen(),
         //  AppRoutes.ForgetPassword: (_) => ForgetPasswordScreen(),
       },
-      initialRoute: '/HomeView',
+      initialRoute: '/frist_onboarding',
     );
   }
 }
