@@ -14,51 +14,53 @@ class HomeView extends StatefulWidget {
 }
 
 class _HomeViewState extends State<HomeView> {
-  late List tabs = [HomeTap(), SearshTap(), ExplorTap(), ProfileTap()];
+  late List tabs = [HomeTap(), SearshTap(), ExplorTap(), ProfileTap(movieId: 1)];
   int index = 0;
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        backgroundColor: Theme.of(
-          context,
-        ).bottomNavigationBarTheme.backgroundColor,
-        currentIndex: index,
-        onTap: (value) {
-          setState(() {
-            index = value;
-          });
-        },
-        items: [
-          BottomNavigationBarItem(
-            icon: Assets.icons.home.svg(),
-            activeIcon: Assets.icons.home.svg(color: AppColor.btncolor),
-
-            label: "home",
+    return SafeArea(
+      child: Scaffold(
+        bottomNavigationBar: BottomNavigationBar(
+          type: BottomNavigationBarType.fixed,
+          backgroundColor: Theme.of(
+            context,
+          ).bottomNavigationBarTheme.backgroundColor,
+          currentIndex: index,
+          onTap: (value) {
+            setState(() {
+              index = value;
+            });
+          },
+          items: [
+            BottomNavigationBarItem(
+              icon: Assets.icons.home.svg(),
+              activeIcon: Assets.icons.home.svg(color: AppColor.btncolor),
+      
+              label: "home",
+            ),
+            BottomNavigationBarItem(
+              icon: Assets.icons.searsh.svg(),
+              activeIcon: Assets.icons.searsh.svg(color: AppColor.btncolor),
+              label: "searsh",
+            ),
+            BottomNavigationBarItem(
+              icon: Assets.icons.explore.svg(),
+              activeIcon: Assets.icons.explore.svg(color: AppColor.btncolor),
+              label: "explore",
+            ),
+            BottomNavigationBarItem(
+              icon: Assets.icons.profiel.svg(),
+              activeIcon: Assets.icons.profiel.svg(color: AppColor.btncolor),
+              label: "profile",
+            ),
+          ],
+        ),
+      
+        body: Container(
+          decoration: BoxDecoration(
           ),
-          BottomNavigationBarItem(
-            icon: Assets.icons.searsh.svg(),
-            activeIcon: Assets.icons.searsh.svg(color: AppColor.btncolor),
-            label: "searsh",
-          ),
-          BottomNavigationBarItem(
-            icon: Assets.icons.explore.svg(),
-            activeIcon: Assets.icons.explore.svg(color: AppColor.btncolor),
-            label: "profile",
-          ),
-          BottomNavigationBarItem(
-            icon: Assets.icons.profiel.svg(),
-            activeIcon: Assets.icons.profiel.svg(color: AppColor.btncolor),
-            label: "profile",
-          ),
-        ],
-      ),
-
-      body: Padding(
-        padding: EdgeInsets.only(left: 20, right: 20, top: 24),
-        child: tabs[index],
-      ),
-    );
+          child: tabs[index],
+        ),
+    ));
   }
 }

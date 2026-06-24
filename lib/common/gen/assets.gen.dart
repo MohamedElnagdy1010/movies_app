@@ -12,6 +12,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart' as _svg;
+import 'package:lottie/lottie.dart' as _lottie;
 import 'package:vector_graphics/vector_graphics.dart' as _vg;
 
 class $AssetsIconsGen {
@@ -23,17 +24,26 @@ class $AssetsIconsGen {
   /// File path: assets/icons/Profiel.svg
   SvgGenImage get profiel => const SvgGenImage('assets/icons/Profiel.svg');
 
+  /// File path: assets/icons/Watch_List.svg
+  SvgGenImage get watchList => const SvgGenImage('assets/icons/Watch_List.svg');
+
   /// File path: assets/icons/egypt.svg
   SvgGenImage get egypt => const SvgGenImage('assets/icons/egypt.svg');
 
   /// File path: assets/icons/email.svg
   SvgGenImage get email => const SvgGenImage('assets/icons/email.svg');
 
+  /// File path: assets/icons/exit.svg
+  SvgGenImage get exit => const SvgGenImage('assets/icons/exit.svg');
+
   /// File path: assets/icons/explore.svg
   SvgGenImage get explore => const SvgGenImage('assets/icons/explore.svg');
 
   /// File path: assets/icons/heart.svg
   SvgGenImage get heart => const SvgGenImage('assets/icons/heart.svg');
+
+  /// File path: assets/icons/history.svg
+  SvgGenImage get history => const SvgGenImage('assets/icons/history.svg');
 
   /// File path: assets/icons/home.svg
   SvgGenImage get home => const SvgGenImage('assets/icons/home.svg');
@@ -67,10 +77,13 @@ class $AssetsIconsGen {
   List<SvgGenImage> get values => [
     arrow1,
     profiel,
+    watchList,
     egypt,
     email,
+    exit,
     explore,
     heart,
+    history,
     home,
     lock,
     phone,
@@ -93,6 +106,10 @@ class $AssetsImagesGen {
   /// File path: assets/images/Watch Now.png
   AssetGenImage get watchNow =>
       const AssetGenImage('assets/images/Watch Now.png');
+
+  /// File path: assets/images/forget_password.png
+  AssetGenImage get forgetPassword =>
+      const AssetGenImage('assets/images/forget_password.png');
 
   /// File path: assets/images/gamer1.png
   AssetGenImage get gamer1 => const AssetGenImage('assets/images/gamer1.png');
@@ -142,6 +159,7 @@ class $AssetsImagesGen {
   List<AssetGenImage> get values => [
     availableNow,
     watchNow,
+    forgetPassword,
     gamer1,
     gamer2,
     gamer3,
@@ -157,11 +175,27 @@ class $AssetsImagesGen {
   ];
 }
 
+class $AssetsLottisGen {
+  const $AssetsLottisGen();
+
+  /// File path: assets/lottis/MOOVIZ.json
+  LottieGenImage get mooviz =>
+      const LottieGenImage('assets/lottis/MOOVIZ.json');
+
+  /// File path: assets/lottis/PopCorn.json
+  LottieGenImage get popCorn =>
+      const LottieGenImage('assets/lottis/PopCorn.json');
+
+  /// List of all assets
+  List<LottieGenImage> get values => [mooviz, popCorn];
+}
+
 class Assets {
   const Assets._();
 
   static const $AssetsIconsGen icons = $AssetsIconsGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
+  static const $AssetsLottisGen lottis = $AssetsLottisGen();
 }
 
 class AssetGenImage {
@@ -318,6 +352,73 @@ class SvgGenImage {
           (color == null ? null : ColorFilter.mode(color, colorBlendMode)),
       clipBehavior: clipBehavior,
       cacheColorFilter: cacheColorFilter,
+    );
+  }
+
+  String get path => _assetName;
+
+  String get keyName => _assetName;
+}
+
+class LottieGenImage {
+  const LottieGenImage(this._assetName, {this.flavors = const {}});
+
+  final String _assetName;
+  final Set<String> flavors;
+
+  _lottie.LottieBuilder lottie({
+    Animation<double>? controller,
+    bool? animate,
+    _lottie.FrameRate? frameRate,
+    bool? repeat,
+    bool? reverse,
+    _lottie.LottieDelegates? delegates,
+    _lottie.LottieOptions? options,
+    void Function(_lottie.LottieComposition)? onLoaded,
+    _lottie.LottieImageProviderFactory? imageProviderFactory,
+    Key? key,
+    AssetBundle? bundle,
+    Widget Function(BuildContext, Widget, _lottie.LottieComposition?)?
+    frameBuilder,
+    ImageErrorWidgetBuilder? errorBuilder,
+    double? width,
+    double? height,
+    BoxFit? fit,
+    AlignmentGeometry? alignment,
+    String? package,
+    bool? addRepaintBoundary,
+    FilterQuality? filterQuality,
+    void Function(String)? onWarning,
+    _lottie.LottieDecoder? decoder,
+    _lottie.RenderCache? renderCache,
+    bool? backgroundLoading,
+  }) {
+    return _lottie.Lottie.asset(
+      _assetName,
+      controller: controller,
+      animate: animate,
+      frameRate: frameRate,
+      repeat: repeat,
+      reverse: reverse,
+      delegates: delegates,
+      options: options,
+      onLoaded: onLoaded,
+      imageProviderFactory: imageProviderFactory,
+      key: key,
+      bundle: bundle,
+      frameBuilder: frameBuilder,
+      errorBuilder: errorBuilder,
+      width: width,
+      height: height,
+      fit: fit,
+      alignment: alignment,
+      package: package,
+      addRepaintBoundary: addRepaintBoundary,
+      filterQuality: filterQuality,
+      onWarning: onWarning,
+      decoder: decoder,
+      renderCache: renderCache,
+      backgroundLoading: backgroundLoading,
     );
   }
 

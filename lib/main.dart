@@ -1,24 +1,21 @@
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:movies_app/common/routes.dart';
 import 'package:movies_app/common/theme/app_themes.dart';
-import 'package:movies_app/firebase_options.dart';
-import 'package:movies_app/screens/auth/log&reg/login_screen.dart';
-import 'package:movies_app/screens/auth/log&reg/register_screen.dart';
+import 'package:movies_app/screens/auth/onboardingScreens/first_onboarding_screen.dart';
+
+import 'package:movies_app/screens/auth/onboardingScreens/mainonbording.dart';
+
 import 'package:movies_app/screens/auth/splash_screen.dart';
 import 'package:movies_app/screens/views/details_screen/details_screen.dart';
 import 'package:movies_app/screens/views/home_view.dart';
 
-Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+void main() {
   runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -27,17 +24,18 @@ class MyApp extends StatelessWidget {
       theme: AppThemes.lightTheme,
       darkTheme: AppThemes.darkTheme,
       themeMode: ThemeMode.dark,
-
       routes: {
         AppRoutes.SplashScreen: (_) => SplashScreen(),
-        AppRoutes.LoginScreen: (_) => LoginScreen(),
-        AppRoutes.RegisterScreen: (_) => RegisterScreen(),
+        //   AppRoutes.LoginScreen: (_) => LoginScreen(),
+        AppRoutes.Mainonbording: (_) => Mainonbording(),
         AppRoutes.DetailsScreen: (context) {
           final movieId = ModalRoute.of(context)!.settings.arguments as int;
 
           return DetailsScreen(movieId: movieId);
         },
         AppRoutes.HomeView: (_) => HomeView(),
+        '/frist_onboarding': (_) => FirstOnBoardingScreen(),
+        //  AppRoutes.ForgetPassword: (_) => ForgetPasswordScreen(),
       },
       initialRoute: AppRoutes.SplashScreen,
     );

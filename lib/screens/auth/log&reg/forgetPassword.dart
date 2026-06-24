@@ -1,111 +1,140 @@
-// // ignore_for_file: file_names
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
+import 'package:movies_app/common/gen/assets.gen.dart';
+import 'package:movies_app/data/firebase_auth_service.dart';
+import 'package:movies_app/widgets/custom_filled_button.dart';
+import 'package:movies_app/widgets/customtextfiled.dart';
 
-// import 'package:evently_app/common/gen/assets.gen.dart';
-// import 'package:evently_app/common/shared/snakbar.dart';
-// import 'package:evently_app/common/theme/app_color.dart';
+class ForgetPasswordScreen extends StatefulWidget {
+  static const String routeName = "/forgetPasswordScreen";
+  const ForgetPasswordScreen({super.key});
 
-// import 'package:evently_app/common/utils/validation_utils.dart';
-// import 'package:evently_app/screens/auth/login_screen.dart';
-// import 'package:evently_app/widgets/custom_filled_button.dart';
-// import 'package:evently_app/widgets/customtextfield.dart';
-// import 'package:firebase_auth/firebase_auth.dart';
-// import 'package:flutter/material.dart';
-// import 'package:gap/gap.dart';
+  @override
+  State<ForgetPasswordScreen> createState() => _ForgetPasswordScreenState();
+}
 
-// class Forgetpassword extends StatefulWidget {
-//   const Forgetpassword({super.key});
-//   static const String routeName = "/Forgetpassword";
+class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
+  final TextEditingController emailController = TextEditingController();
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  bool isLoading = false;
 
-//   @override
-//   State<Forgetpassword> createState() => _ForgetpasswordState();
-// }
+  @override
+  void dispose() {
+    emailController.dispose();
+    super.dispose();
+  }
 
-// class _ForgetpasswordState extends State<Forgetpassword> {
-//   TextEditingController email = TextEditingController();
+  Future<void> _forgetPassword() async {
+    if (_formKey.currentState?.validate() == false) return;
 
-//   resetPassword() async {
-//     showDialog(
-//       context: context,
-//       builder: (context) {
-//         return Center(child: CircularProgressIndicator(color: Colors.white));
-//       },
-//     );
+    setState(() => isLoading = true);
 
-//     try {
-//       await FirebaseAuth.instance.sendPasswordResetEmail(email: email.text);
-//       if (!mounted) return;
-//       showSnackBar(context, "Done - Please check ur email");
-//     } on FirebaseAuthException catch (e) {
-//       showSnackBar(context, "ERROR :  ${e.code} ");
-//     }
+    try {
+      await FirebaseAuthService().forgetPassword(emailController.text.trim());
 
-//     // Stop indicator
-//     if (!mounted) return;
+      if (!mounted) return;
+      setState(() => isLoading = false);
 
-//     Navigator.pushReplacement(
-//       context,
-//       MaterialPageRoute(builder: (context) => LoginScreen()),
-//     );
-//   }
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          backgroundColor: Theme.of(context).hoverColor,
+          content: Text(
+            "Reset link sent! Check your email",
+            style: Theme.of(context).textTheme.labelMedium?.copyWith(
+              color: Theme.of(context).primaryColor,
+            ),
+          ),
+        ),
+      );
 
-//   @override
-//   void dispose() {
-//     // TODO: implement dispose
-//     email.dispose();
+      Navigator.pop(context);
+    } on FirebaseAuthException catch (e) {
+      if (!mounted) return;
+      setState(() => isLoading = false);
 
-//     super.dispose();
-//   }
+      String errorMessage = 'Something went wrong';
+      if (e.code == 'user-not-found') {
+        errorMessage = 'No account found with this email';
+      } else if (e.code == 'invalid-email') {
+        errorMessage = 'Invalid email address';
+      }
 
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       appBar: AppBar(
-//         title: Text(
-//           "Forget Password",
-//           style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-//             color: Theme.of(context).colorScheme.brightness == Brightness.dark
-//                 ? AppColor.MaintextDarkmode
-//                 : AppColor.Maintextlightmode,
-//           ),
-//         ),
-//       ),
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          backgroundColor: Colors.redAccent,
+          content: Text(errorMessage),
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => isLoading = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          backgroundColor: Colors.redAccent,
+          content: Text('Something went wrong'),
+        ),
+      );
+    }
+  }
 
-//       body: ListView(
-//         children: [
-//           Gap(30),
-//           Image.asset(Assets.images.forgetpassLight.path),
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
 
-// ignore_for_file: file_names
-
-//           Gap(40),
-//           Padding(
-//             padding: const EdgeInsets.all(16.0),
-//             child: CustomTextField(
-//               hintText: 'Enter your email',
-//               prefixIconPath: Assets.icons.sms.path,
-//               controller: email,
-//               validator: (value) {
-//                 if (ValidationUtils.validateEmptyText(value) == false) {
-//                   return "empty email";
-//                 } else if (ValidationUtils.validateEmail(value!) == false) {
-//                   return "invalid password ";
-//                 }
-//                 return null;
-//               },
-//             ),
-//           ),
-//           Gap(40),
-//           Padding(
-//             padding: const EdgeInsets.symmetric(horizontal: 16.0),
-//             child: CustomFilledButton(
-//               onPressed: () {
-//                 resetPassword();
-//               },
-//               text: "Reset password",
-//             ),
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back_ios, color: theme.hoverColor),
+          onPressed: () => Navigator.pop(context),
+        ),
+        title: Text(
+          "Forget Password",
+          style: theme.textTheme.titleMedium?.copyWith(color: theme.hoverColor),
+        ),
+      ),
+      body: SafeArea(
+        child: Form(
+          key: _formKey,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Gap(20),
+                  Center(child: Assets.images.forgetPassword.image(width: 430)),
+                  Gap(24),
+                  CustomTextField(
+                    hintText: 'Enter your email',
+                    prefixIconPath: Assets.icons.email.path,
+                    controller: emailController,
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return 'Please enter your email';
+                      }
+                      if (!RegExp(
+                        r'^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$',
+                      ).hasMatch(value.trim())) {
+                        return 'Enter a valid email';
+                      }
+                      return null;
+                    },
+                  ),
+                  Gap(33),
+                  CustomFilledButton(
+                    text: 'Verify Email',
+                    isloading: isLoading,
+                    onPressed: _forgetPassword,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

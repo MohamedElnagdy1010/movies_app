@@ -1,10 +1,16 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:gap/gap.dart';
+import 'package:movies_app/common/gen/assets.gen.dart';
 import 'package:movies_app/screens/views/home_view.dart';
-import 'package:movies_app/screens/views/tabs/home_tap.dart';
+import 'package:movies_app/widgets/custom_OutlinedButton.dart';
+import 'package:movies_app/widgets/custom_filled_button.dart';
+import 'package:movies_app/screens/auth/onboardingScreens/first_onboarding_screen.dart';
+import 'package:movies_app/screens/auth/onboardingScreens/second_boarding_screen.dart';
+import 'package:movies_app/screens/auth/onboardingScreens/third_onboarding_screen.dart';
+import 'package:movies_app/screens/auth/onboardingScreens/fourth_onboarding_screen.dart';
+import 'package:movies_app/screens/auth/onboardingScreens/fifth_onboarding_screen.dart';
+import 'package:movies_app/screens/auth/onboardingScreens/sixth_onboarding_screen.dart';
 
 class Mainonbording extends StatefulWidget {
   const Mainonbording({super.key});
@@ -20,12 +26,12 @@ class _MainonbordingState extends State<Mainonbording> {
   @override
   Widget build(BuildContext context) {
     List<Widget> Bordingviews = [
-      Fristonboardingscreen(),
-      Seconboardingscreen(),
-      theirdonboardingscreen(),
-      Seconboardingscreen(),
-      Fristonboardingscreen(),
-      Seconboardingscreen(),
+      FirstOnBoardingScreen(),
+      SecondOnBoardingScreen(),
+      ThirdOnBoardingScreen(),
+      FourthOnBoardingScreen(),
+      FifthOnBoardingScreen(),
+      SixthOnBoardingScreen(),
     ];
 
     ThemeData theme = Theme.of(context);
@@ -37,12 +43,9 @@ class _MainonbordingState extends State<Mainonbording> {
               padding: const EdgeInsets.only(right: 8.0),
               child: SizedBox(
                 width: 100,
-                child: Custom_OutlinedButton(
+                child: CustomOutlinedButton(
                   onPressed: () {
-                    Navigator.pushReplacementNamed(
-                      context,
-                      Homescreen.routeName,
-                    );
+                    Navigator.pushReplacementNamed(context, HomeView.routeName);
                   },
                   child: Text(
                     "Skip",
@@ -55,7 +58,7 @@ class _MainonbordingState extends State<Mainonbording> {
             ),
         ],
 
-        title: Center(child: Assets.images.evently.image(width: 150)),
+        title: Center(child: Assets.images.playVedio.image(width: 150)),
       ),
       body: Column(
         children: [

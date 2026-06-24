@@ -6,4 +6,6 @@ class AppRoutes {
   static const String RegisterScreen = "/RegisterScreen";
   static const String HomeView = "/HomeView";
   static const String DetailsScreen = "/DetailsScreen";
+  static const String ForgetPassword = "/forgetPasswordScreen";
+  static const String Mainonbording = "/Mainonbording";
 }

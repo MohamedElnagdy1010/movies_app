@@ -1,12 +1,13 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 import 'package:movies_app/common/gen/assets.gen.dart';
-
-import 'package:movies_app/widgets/custom_OutlinedButton.dart';
+import 'package:movies_app/data/firebase_auth_service.dart';
+import 'package:movies_app/screens/auth/log&reg/login_screen.dart';
 import 'package:movies_app/widgets/custom_filled_button.dart';
 import 'package:movies_app/widgets/customtextfiled.dart';
+import 'package:movies_app/widgets/language_toggle.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -17,12 +18,16 @@ class RegisterScreen extends StatefulWidget {
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
-  TextEditingController email = TextEditingController();
-  TextEditingController password = TextEditingController();
+  final TextEditingController name = TextEditingController();
+  final TextEditingController email = TextEditingController();
+  final TextEditingController password = TextEditingController();
+  final TextEditingController confirmPassword = TextEditingController();
+  final TextEditingController phone = TextEditingController();
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
   bool isloading = false;
+  int _selectedAvatar = 1;
+  late PageController _pageController;
 
-  String? error;
   List<String> avatar = [
     Assets.images.gamer2.path,
     Assets.images.gamer1.path,
@@ -30,14 +35,76 @@ class _RegisterScreenState extends State<RegisterScreen> {
   ];
 
   @override
+  void initState() {
+    super.initState();
+    _pageController = PageController(
+      initialPage: _selectedAvatar,
+      viewportFraction: 0.40,
+    );
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    name.dispose();
+    email.dispose();
+    password.dispose();
+    confirmPassword.dispose();
+    phone.dispose();
+    super.dispose();
+  }
+
+  Future<void> _register() async {
+    if (_formkey.currentState?.validate() == false) return;
+
+    setState(() => isloading = true);
+
+    try {
+      final user = await FirebaseAuthService()
+          .createAccountWithEmailAndPassword(
+            email.text.trim(),
+            password.text.trim(),
+            name.text.trim(),
+          );
+
+      if (!mounted) return;
+      setState(() => isloading = false);
+
+      if (user != null) {
+        Navigator.pushReplacementNamed(context, LoginScreen.routeName);
+      }
+    } on FirebaseAuthException catch (e) {
+      if (!mounted) return;
+      setState(() => isloading = false);
+
+      String errorMessage = 'Something went wrong';
+      if (e.code == 'email-already-in-use') {
+        errorMessage = 'Email is already in use';
+      } else if (e.code == 'weak-password') {
+        errorMessage = 'Password is too weak';
+      } else if (e.code == 'invalid-email') {
+        errorMessage = 'Invalid email address';
+      }
+
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(errorMessage)));
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => isloading = false);
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Something went wrong')));
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     ThemeData theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          onPressed: () {
-            Navigator.pop(context);
-          },
+          onPressed: () => Navigator.pop(context),
           icon: Icon(
             Icons.arrow_back_rounded,
             color: theme.hoverColor,
@@ -57,23 +124,62 @@ class _RegisterScreenState extends State<RegisterScreen> {
             padding: const EdgeInsets.only(left: 10, right: 10, top: 5),
             child: SingleChildScrollView(
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   SizedBox(
-                    height: 160,
-                    child: ListView.separated(
-                      scrollDirection: Axis.horizontal,
+                    height: 200,
+                    child: PageView.builder(
+                      controller: _pageController,
                       itemCount: avatar.length,
-                      itemBuilder: (context, index) {
-                        return Image.asset(avatar[index], fit: BoxFit.contain);
+                      onPageChanged: (index) {
+                        setState(() => _selectedAvatar = index);
                       },
-                      separatorBuilder: (BuildContext context, int index) {
-                        return Gap(20);
+                      itemBuilder: (context, index) {
+                        final isSelected = index == _selectedAvatar;
+                        return GestureDetector(
+                          onTap: () {
+                            _pageController.animateToPage(
+                              index,
+                              duration: const Duration(milliseconds: 400),
+                              curve: Curves.easeInOut,
+                            );
+                          },
+                          child: AnimatedScale(
+                            scale: isSelected ? 1.0 : 0.65,
+                            duration: const Duration(milliseconds: 350),
+                            curve: Curves.easeInOut,
+                            child: Container(
+                              decoration: isSelected
+                                  ? BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      border: Border.all(
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.primary,
+                                        width: 3,
+                                      ),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .primary
+                                              .withOpacity(0.4),
+                                          blurRadius: 20,
+                                          spreadRadius: 2,
+                                        ),
+                                      ],
+                                    )
+                                  : null,
+                              child: Image.asset(
+                                avatar[index],
+                                fit: BoxFit.contain,
+                              ),
+                            ),
+                          ),
+                        );
                       },
                     ),
                   ),
-
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -84,8 +190,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   CustomTextField(
                     hintText: 'Name',
                     prefixIconPath: Assets.icons.user.path,
-                    controller: email,
+                    controller: name,
                     validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return 'Please enter your name';
+                      }
                       return null;
                     },
                   ),
@@ -95,6 +204,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     prefixIconPath: Assets.icons.email.path,
                     controller: email,
                     validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return 'Please enter your email';
+                      }
+                      if (!RegExp(
+                        r'^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$',
+                      ).hasMatch(value.trim())) {
+                        return 'Enter a valid email';
+                      }
                       return null;
                     },
                   ),
@@ -102,8 +219,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   CustomTextField(
                     hintText: 'Password',
                     prefixIconPath: Assets.icons.lock.path,
-                    controller: email,
+                    isPassword: true,
+                    controller: password,
                     validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return 'Please enter your password';
+                      }
+                      if (value.length < 6) {
+                        return 'Password must be at least 6 characters';
+                      }
                       return null;
                     },
                   ),
@@ -111,8 +235,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   CustomTextField(
                     hintText: 'Confirm Password',
                     prefixIconPath: Assets.icons.lock.path,
-                    controller: email,
+                    isPassword: true,
+                    controller: confirmPassword,
                     validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return 'Please confirm your password';
+                      }
+                      if (value != password.text) {
+                        return 'Passwords do not match';
+                      }
                       return null;
                     },
                   ),
@@ -120,68 +251,51 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   CustomTextField(
                     hintText: 'Phone number',
                     prefixIconPath: Assets.icons.phone.path,
-                    isPassword: true,
-                    controller: password,
+                    controller: phone,
                     validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return 'Please enter your phone number';
+                      }
                       return null;
                     },
                   ),
-
                   Gap(33),
                   CustomFilledButton(
-                    text: 'Creat Account',
+                    text: 'Create Account',
                     isloading: isloading,
-                    onPressed: () {},
-                    color:theme.hoverColor 
+                    onPressed: _register,
                   ),
-
                   Gap(25),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
-
                     children: [
                       RichText(
                         text: TextSpan(
                           children: [
                             TextSpan(
-                              text: "Already Have Account ? ",
+                              text: "Already have an account ? ",
                               style: theme.textTheme.labelSmall,
                             ),
-
                             TextSpan(
                               text: "Login",
                               style: theme.textTheme.labelSmall?.copyWith(
                                 color: theme.hoverColor,
-                                decoration: TextDecoration.lineThrough,
+                                decoration: TextDecoration.underline,
+                                decorationColor: theme.colorScheme.primary,
                               ),
-                              recognizer: TapGestureRecognizer(),
-                              onEnter: (event) {},
+                              recognizer: TapGestureRecognizer()
+                                ..onTap = () {
+                                  Navigator.pushNamed(
+                                    context,
+                                    LoginScreen.routeName,
+                                  );
+                                },
                             ),
                           ],
                         ),
                       ),
-
-                      Gap(10),
-
                       Gap(33),
-
-                      CustomOutlinedButton(
-                        side: BorderSide.none,
-                        color: theme.primaryColor.withValues(alpha: .8),
-                        onPressed: () {},
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            SvgPicture.asset(Assets.icons.usa.path, width: 50),
-                            Gap(10),
-                            SvgPicture.asset(
-                              Assets.icons.egypt.path,
-                              width: 50,
-                            ),
-                          ],
-                        ),
-                      ),
-
+                      const LanguageToggle(),
                       Gap(20),
                     ],
                   ),
