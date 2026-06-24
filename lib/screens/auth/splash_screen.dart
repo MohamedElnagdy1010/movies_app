@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'package:movies_app/common/gen/assets.gen.dart';
 import 'package:movies_app/common/routes.dart';
+import 'package:movies_app/screens/auth/onboardingScreens/mainonbording.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -27,7 +28,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
     Future.delayed(const Duration(seconds: 5), () {
       if (mounted) {
-        Navigator.pushReplacementNamed(context, AppRoutes.HomeView);
+        Navigator.pushReplacementNamed(context, AppRoutes.LoginScreen);
       }
     });
   }

@@ -1,17 +1,13 @@
 {
   "project_info": {
-
     "project_number": "462030907719",
     "project_id": "movies-app-d84c4",
     "storage_bucket": "movies-app-d84c4.firebasestorage.app"
-
   },
   "client": [
     {
       "client_info": {
-
         "mobilesdk_app_id": "1:462030907719:android:08ad106a19a5d900290462",
-
         "android_client_info": {
           "package_name": "com.example.movies_app"
         }
@@ -33,7 +29,6 @@
       "api_key": [
         {
           "current_key": "AIzaSyCQkQ3ogcX3amTP4dVCYQdJsoHbIkTimGk"
-
         }
       ],
       "services": {
@@ -51,7 +46,6 @@
               }
             }
           ]
-
         }
       }
     }

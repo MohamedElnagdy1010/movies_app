@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:movies_app/common/routes.dart';
 import 'package:movies_app/common/theme/app_themes.dart';
-import 'package:movies_app/screens/auth/onboardingScreens/fristonboardingscreen.dart';
+import 'package:movies_app/screens/auth/onboardingScreens/first_onboarding_screen.dart';
 
 import 'package:movies_app/screens/auth/onboardingScreens/mainonbording.dart';
 
@@ -26,18 +26,18 @@ class MyApp extends StatelessWidget {
       themeMode: ThemeMode.dark,
       routes: {
         AppRoutes.SplashScreen: (_) => SplashScreen(),
-      //   AppRoutes.LoginScreen: (_) => LoginScreen(),
-       AppRoutes.Mainonbording: (_) => Mainonbording(),
+        //   AppRoutes.LoginScreen: (_) => LoginScreen(),
+        AppRoutes.Mainonbording: (_) => Mainonbording(),
         AppRoutes.DetailsScreen: (context) {
           final movieId = ModalRoute.of(context)!.settings.arguments as int;
 
           return DetailsScreen(movieId: movieId);
         },
         AppRoutes.HomeView: (_) => HomeView(),
-        '/frist_onboarding': (_) => Fristonboardingscreen(),
+        '/frist_onboarding': (_) => FirstOnBoardingScreen(),
         //  AppRoutes.ForgetPassword: (_) => ForgetPasswordScreen(),
       },
-      initialRoute: '/frist_onboarding',
+      initialRoute: AppRoutes.SplashScreen,
     );
   }
 }
