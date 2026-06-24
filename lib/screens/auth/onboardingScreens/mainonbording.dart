@@ -1,18 +1,16 @@
 import 'package:flutter/material.dart';
-// ignore: unnecessary_import
 import 'package:flutter/widgets.dart';
 import 'package:gap/gap.dart';
 import 'package:movies_app/common/gen/assets.gen.dart';
-import 'package:movies_app/screens/auth/onboardingScreens/fifthonboardingscreen.dart';
-import 'package:movies_app/screens/auth/onboardingScreens/forthonboardingscreen.dart';
-import 'package:movies_app/screens/auth/onboardingScreens/fristonboardingscreen.dart';
-import 'package:movies_app/screens/auth/onboardingScreens/seconboardingscreen.dart';
-import 'package:movies_app/screens/auth/onboardingScreens/sixthonboarding.dart';
-
-import 'package:movies_app/screens/auth/onboardingScreens/theirdonboardingscreen.dart';
 import 'package:movies_app/screens/views/home_view.dart';
 import 'package:movies_app/widgets/custom_OutlinedButton.dart';
 import 'package:movies_app/widgets/custom_filled_button.dart';
+import 'package:movies_app/screens/auth/onboardingScreens/first_onboarding_screen.dart';
+import 'package:movies_app/screens/auth/onboardingScreens/second_boarding_screen.dart';
+import 'package:movies_app/screens/auth/onboardingScreens/third_onboarding_screen.dart';
+import 'package:movies_app/screens/auth/onboardingScreens/fourth_onboarding_screen.dart';
+import 'package:movies_app/screens/auth/onboardingScreens/fifth_onboarding_screen.dart';
+import 'package:movies_app/screens/auth/onboardingScreens/sixth_onboarding_screen.dart';
 
 class Mainonbording extends StatefulWidget {
   const Mainonbording({super.key});
@@ -28,12 +26,12 @@ class _MainonbordingState extends State<Mainonbording> {
   @override
   Widget build(BuildContext context) {
     List<Widget> Bordingviews = [
-      Fristonboardingscreen(),
-      Secondonboardingscreen(),
-      Theirdonboardingscreen(),
-      Fourthonboardingscreen(),
-      Fifthonboardingscreen(),
-      Sixthonboardingscreen(),
+      FirstOnBoardingScreen(),
+      SecondOnBoardingScreen(),
+      ThirdOnBoardingScreen(),
+      FourthOnBoardingScreen(),
+      FifthOnBoardingScreen(),
+      SixthOnBoardingScreen(),
     ];
 
     ThemeData theme = Theme.of(context);

@@ -47,11 +47,11 @@ dependencies:
   flutter_bloc: ^9.1.1
   lottie: ^3.3.3
   lottie_native: ^0.2.0
-
-  firebase_core: ^3.0.0
-  firebase_auth: ^5.0.0
+  animated_toggle_switch: ^0.8.0
+  firebase_core: ^4.10.0
+  firebase_auth: ^6.0.0
   google_sign_in: ^7.2.0
-  cloud_firestore: ^5.6.12
+  cloud_firestore: ^6.6.0
   url_launcher: ^6.3.2
 
 dev_dependencies:

@@ -50,25 +50,14 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-
-    apiKey: 'AIzaSyB4r2mAOldx0WYoeYcTVvP7gkRrBZByE6o',
-    appId: '1:528574373813:android:5456a686d39ca2e2ca03fc',
-    messagingSenderId: '528574373813',
-    projectId: 'movies-app-681bd',
-    storageBucket: 'movies-app-681bd.firebasestorage.app',
+    apiKey: 'AIzaSyCQkQ3ogcX3amTP4dVCYQdJsoHbIkTimGk',
+    appId: '1:462030907719:android:08ad106a19a5d900290462',
+    messagingSenderId: '462030907719',
+    projectId: 'movies-app-d84c4',
+    storageBucket: 'movies-app-d84c4.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyB-A26XbQwDtHWsafDUzh1axWYuinbACfc',
-    appId: '1:528574373813:ios:0ed7bb31b49bafcdca03fc',
-    messagingSenderId: '528574373813',
-    projectId: 'movies-app-681bd',
-    storageBucket: 'movies-app-681bd.firebasestorage.app',
-    iosBundleId: 'com.example.moviesApp',
-  );
-}
-
-   const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyBcPXixlTeZo8kKW0JRy1nRO7zZX7MRqPo',
     appId: '1:462030907719:ios:4996c449f407d019290462',
     messagingSenderId: '462030907719',
@@ -79,5 +68,4 @@ class DefaultFirebaseOptions {
     iosBundleId: 'com.example.moviesApp',
   );
 
-
-
+}
