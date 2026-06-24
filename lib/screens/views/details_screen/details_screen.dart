@@ -13,6 +13,7 @@ import 'package:movies_app/screens/views/details_screen/widgets/castDetails.dart
 
 import 'package:movies_app/widgets/custom_OutlinedButton.dart';
 import 'package:movies_app/widgets/custom_filled_button.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class DetailsScreen extends StatefulWidget {
   final int movieId;
@@ -97,10 +98,19 @@ class _DetailsScreenState extends State<DetailsScreen> {
                           style: theme.textTheme.displayMedium!.copyWith(
                             color: Color(0xffADADAD),
                           ),
-                        ),
+                        ),    
                         Gap(10),
                         CustomFilledButton(
-                          onPressed: () {},
+                          onPressed: () async {
+                            final url = Uri.parse(movies.url ?? '');
+
+                            if (await canLaunchUrl(url)) {
+                              await launchUrl(
+                                url,
+                                mode: LaunchMode.externalApplication,
+                              );
+                            }
+                          },
                           color: Color(0xffE82626),
                           text: "Watch",
                         ),
@@ -110,7 +120,6 @@ class _DetailsScreenState extends State<DetailsScreen> {
 
                           children: [
                             CustomOutlinedButton(
-                              side: BorderSide.none,
                               color: theme.primaryColor.withValues(alpha: .8),
                               onPressed: () {},
                               child: Row(
@@ -177,11 +186,28 @@ class _DetailsScreenState extends State<DetailsScreen> {
                       style: theme.textTheme.headlineMedium!.copyWith(),
                     ),
 
-                    Screenshots(moviImg: movies.largeCoverImage ?? ""),
+                    
 
-                    Screenshots(moviImg: movies.largeCoverImage ?? ""),
+                      ListView.separated(
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      itemCount: 3,
+                      itemBuilder: (context, index) {
+                        return Container(
+                          decoration: BoxDecoration(
+                            color: Color(0xff282A28),
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Screenshots(moviImg: movies.largeCoverImage??""),
+                        );
+                      },
+                      separatorBuilder: (BuildContext context, int index) {
+                        return Gap(10);
+                      },
+                    ),
 
-                    Screenshots(moviImg: movies.largeCoverImage ?? ""),
+
+                  
                     Text(
                       "Similar",
                       style: theme.textTheme.headlineMedium!.copyWith(),

@@ -25,10 +25,14 @@ class NetworkServices {
   }
 
   static Future<details.MovieDetails?> getMovieDetails(int id) async {
-try {
-      Response  response = await _dio.get(
+    try {
+      Response response = await _dio.get(
         Endpoints.movieDetails,
-        queryParameters: {"movie_id": id,"with_images":true,"with_cast":true},
+        queryParameters: {
+          "movie_id": id,
+          "with_images": true,
+          "with_cast": true,
+        },
       );
 
       if (response.statusCode == 200 &&
@@ -40,24 +44,76 @@ try {
     } catch (e) {
       throw Exception(e.toString());
     }
-
   }
-  static Future<suggestions.MovieSuggestions?> getMovieSuggestions(int id)async {
 
-    
-      Response  response = await _dio.get(
-        Endpoints.movieSuggestions,
-        queryParameters: {"movie_id": id,},
+  static Future<suggestions.MovieSuggestions?> getMovieSuggestions(
+    int id,
+  ) async {
+    Response response = await _dio.get(
+      Endpoints.movieSuggestions,
+      queryParameters: {"movie_id": id},
+    );
+
+    if (response.statusCode == 200 &&
+        response.data["status"].toString().toLowerCase() == "ok") {
+      return suggestions.MovieSuggestions.fromJson(response.data);
+    }
+    return null;
+  }
+
+  static Future<ListMovies?> searchMovies({
+    required String query,
+    String? quality,
+    int page = 1,
+  }) async {
+    try {
+      final Map<String, dynamic> queryParameters = {"limit": 30, "page": page};
+
+      if (query.trim().isNotEmpty) {
+        queryParameters["query_term"] = query.trim();
+      }
+      if (quality != null &&
+          quality.isNotEmpty &&
+          quality.toLowerCase() != 'all') {
+        queryParameters["quality"] = quality;
+      }
+
+      Response response = await _dio.get(
+        Endpoints.listMovies,
+        queryParameters: queryParameters,
       );
 
       if (response.statusCode == 200 &&
           response.data["status"].toString().toLowerCase() == "ok") {
-        return suggestions.MovieSuggestions.fromJson(response.data);
+        return ListMovies.fromJson(response.data);
       }
+
       return null;
-
-  
-
+    } catch (e) {
+      throw Exception(e.toString());
+    }
   }
+
+  static Future<ListMovies?> getMoviesByGenre(
+    String genre, {
+    int page = 1,
+  }) async {
+    try {
+      Response response = await _dio.get(
+        Endpoints.listMovies,
+        queryParameters: {"genre": genre, "limit": 30, "page": page},
+      );
+
+      if (response.statusCode == 200 &&
+          response.data["status"].toString().toLowerCase() == "ok") {
+        return ListMovies.fromJson(response.data);
+      }
+
+      return null;
+    } catch (e) {
+      throw Exception(e.toString());
+    }
+  }
+
   static getMovieParentalGuides() {}
 }

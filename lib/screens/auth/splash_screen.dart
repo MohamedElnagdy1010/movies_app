@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import 'package:movies_app/common/gen/assets.gen.dart';
 import 'package:movies_app/common/routes.dart';
 
@@ -24,9 +25,9 @@ class _SplashScreenState extends State<SplashScreen> {
       }
     });
 
-    Future.delayed(const Duration(seconds: 9), () {
+    Future.delayed(const Duration(seconds: 5), () {
       if (mounted) {
-        Navigator.pushReplacementNamed(context, AppRoutes.LoginScreen);
+        Navigator.pushReplacementNamed(context, AppRoutes.HomeView);
       }
     });
   }
@@ -44,7 +45,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 width: animate ? 280 : 0,
                 duration: const Duration(seconds: 4),
                 curve: Curves.easeOutCubic,
-                child: Assets.images.splash.image(),
+                child: Lottie.asset(Assets.lottis.mooviz.path),
               ),
               const SizedBox(height: 40),
               AnimatedContainer(
